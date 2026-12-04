@@ -11,7 +11,7 @@ src, dst = sys.argv[1], sys.argv[2]
 TIPOS = {'ORDINARIA': 'Ordinaria', 'ESPECIAL': 'Especial', 'EXTRAORDINARIA': 'Extraordinaria', 'ASAMBLEA': 'Asamblea',
          'PREPARATORIA': 'Preparatoria', 'ESPECIAL INFORMATIVA JGM': 'Informativa JGM',
          'ESPECIAL EN MINORÍA': 'En minoría', 'EN MINORÍA': 'En minoría'}
-PERSONAS = {'CFK': 'CFK', 'ABDALA': 'Abdala', 'ABDALA, BARTOLOME': 'Abdala', 'LOSADA': 'Losada',
+PERSONAS = {'CFK': 'CFK', 'ABDALA': 'Abdala', 'LEDESMA ABDALA': 'Ledesma Abdala', 'ABDALA, BARTOLOME': 'Bartolomé Abdala', 'LOSADA': 'Losada',
             'VILLARUEL': 'Villarruel', 'VILLARRUEL': 'Villarruel', 'SAPAG': 'Sapag'}
 avisos, sesiones = [], []
 prev = None

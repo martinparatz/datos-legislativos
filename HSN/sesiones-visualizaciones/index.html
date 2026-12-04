@@ -117,8 +117,8 @@ const showTip = (e, html) => { tip.innerHTML = html; tip.style.opacity = 1; tip.
 const hideTip = () => tip.style.opacity = 0;
 const TIPOS = ['Ordinaria','Especial','Extraordinaria','Asamblea','Preparatoria','Informativa JGM','En minoría'];
 const TCOL = t => `var(--c${[1,2,3,4,5,6,8][TIPOS.indexOf(t)]})`;
-const PERS = ['CFK','Abdala','Losada','Villarruel','Sapag'];
-const PCOL = {CFK:'var(--c1)',Abdala:'var(--c2)',Losada:'var(--c3)',Villarruel:'var(--c5)',Sapag:'var(--c4)'};
+const PERS = ['CFK','Ledesma Abdala','Bartolomé Abdala','Losada','Villarruel','Sapag'];
+const PCOL = {CFK:'var(--c1)','Ledesma Abdala':'var(--c2)','Bartolomé Abdala':'var(--c6)',Losada:'var(--c3)',Villarruel:'var(--c5)',Sapag:'var(--c4)'};
 const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const fdate = s => { const [y, m, d] = s.split('-'); return `${+d}/${+m}/${y}`; };
 // Totales por período tal como figuran en el documento «SENADO - CANTIDAD DE SESIONES HSN - 2019-2026»
