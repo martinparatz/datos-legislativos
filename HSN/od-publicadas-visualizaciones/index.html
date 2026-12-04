@@ -1,0 +1,315 @@
+<meta charset="utf-8">
+<title>OD publicadas 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: informe para publicar en GitHub Pages, hermana de las páginas de OD, Leyes, Sesiones y Trazabilidad
+   IDEA el índice de Órdenes del Día publicadas: cada OD es una ficha que recorre dictamen, sesión y resultado
+   PICTURE el Sankey origen → tipo de asunto → resultado, a todo el ancho
+   COLOUR blanco, tinta #101418, amarillo #ffd84a solo en la cifra clave, paleta categórica validada; tipos en violeta, amarillo y magenta; resultados en verde, azul, aqua y naranja
+   TYPE Manrope 800 títulos + Manrope texto
+   LAYOUT título y cifras, filtros fijos, Sankey ancho, dos paneles de ritmo, comisiones con autores, lista de pendientes; en teléfono apilado */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eceef0);--ink2:light-dark(#5b6370,#9aa3ad);--rule:light-dark(#e3e6ea,#2a3038);--panel:light-dark(#f4f5f7,#181d24);--slab:#ffd84a;--slabink:#101418;--node:light-dark(#9aa3ad,#5b6370);
+--c1:light-dark(#257de0,#338ced);--c2:light-dark(#f47230,#e76624);--c3:light-dark(#00b894,#00a888);--c4:light-dark(#f2a600,#d28e05);--c5:light-dark(#ee7fac,#e24d8b);--c6:light-dark(#008a17,#0aac23);--c7:light-dark(#6a4ce2,#9887ef);--gray:light-dark(#b9c0c8,#4a525c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.02em;font-weight:800;margin:0 0 12px;max-width:30ch}
+h2{font-size:22px;line-height:1.2;letter-spacing:-.01em;font-weight:800;margin:0 0 6px;max-width:46ch}
+h3{font-size:16px;line-height:1.3;margin:0 0 4px}
+.lede{color:var(--ink2);margin:0;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin:24px 0 0}
+.kpi{border-top:3px solid var(--ink);padding:10px 0 0}
+.kpi b{display:inline-block;font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{display:block;color:var(--ink2);font-size:14px}
+.kpi.key b{background:var(--slab);color:var(--slabink);padding:0 8px;margin-left:-8px}
+.filters{padding-block:12px;border-block:1px solid var(--rule);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.frow{display:flex;flex-wrap:wrap;gap:10px 28px;max-width:1240px;margin:0 auto}
+.seg{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.seg>span{font-size:14px;color:var(--ink2);margin-right:6px}
+.seg button{font:inherit;font-size:14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 10px;min-height:36px;cursor:pointer}
+.seg button:hover{border-color:var(--ink2)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+section+section{border-top:1px solid var(--rule)}
+.fig{position:relative}
+.fig svg{display:block;width:100%;height:100%}
+.scroll{overflow-x:auto}
+#sankey{height:520px;min-width:640px}
+#ses{height:320px;margin-top:10px}
+#wait{height:300px;margin-top:10px}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,56px)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:12px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.rows{list-style:none;margin:14px 0 0;padding:0;font-size:14px}
+.rows li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 2.6em;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule)}
+.rows .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rows .track{display:flex;height:16px;gap:1px}
+.rows .track span{height:100%;min-width:2px}
+.rows .track span:last-child{border-radius:0 4px 4px 0}
+.rows .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.rows.single .track span{background:var(--c7)}
+.foot{font-size:14px;color:var(--ink2);margin:10px 0 0}
+.pend{list-style:none;margin:14px 0 0;padding:0;font-size:15px}
+.pend li{display:grid;grid-template-columns:5.2em minmax(0,1fr) 9.5em;gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.pend .n{font-weight:800;font-variant-numeric:tabular-nums}
+.pend .t{line-height:1.4}
+.pend .m{display:block;font-size:13px;color:var(--ink2);margin-top:3px}
+.pend .e{text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
+.pend .e b{display:block;font-size:15px}
+.pend .old b{background:var(--slab);color:var(--slabink);padding:0 5px;display:inline-block}
+svg text{font:13px Manrope,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+svg .axis text{fill:var(--ink2);stroke:none}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.45;padding:8px 10px;border-radius:6px;max-width:300px;z-index:20;opacity:0;transition:opacity .1s}
+.issues{columns:2 22em;column-gap:32px;font-size:15px;padding-left:18px;margin:10px 0 0}
+.issues li{margin-bottom:6px;break-inside:avoid}
+code{font-size:14px;background:var(--panel);padding:1px 5px;border-radius:4px}
+details{margin-top:12px;font-size:14px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.rows .nm{white-space:normal;line-height:1.2}.rows li{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.6em}.pend li{grid-template-columns:4.6em minmax(0,1fr)}.pend .e{grid-column:2;text-align:left}#ses{height:300px}}
+@media(prefers-reduced-motion:reduce){#tip{transition:none}}
+</style>
+
+<div class="band"><div class="wrap">
+  <h1 id="headline">Órdenes del Día publicadas en 2026</h1>
+  <p class="lede">Cada OD que el Senado publicó este año con su dictamen: de dónde viene, qué comisión la dictaminó, en qué sesión se aprobó y en qué terminó. <span id="status">Cargando datos…</span></p>
+  <div class="kpis" id="kpis"></div>
+</div></div>
+
+<div class="filters"><div class="frow">
+  <div class="seg" id="fOri"><span>Origen</span></div>
+  <div class="seg" id="fTip"><span>Tipo de asunto</span></div>
+</div></div>
+
+<section class="band"><div class="wrap">
+  <h2 id="h-sankey">Destino de las OD publicadas</h2>
+  <p class="lede">De izquierda a derecha: quién originó el asunto, de qué tipo es y en qué terminó. El grosor de cada banda es la cantidad de OD.</p>
+  <div class="legend" id="lg-tipo"></div>
+  <div class="scroll"><div class="fig" id="sankey"></div></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2 id="h-ritmo">Del dictamen a la sesión</h2>
+  <p class="lede">Las OD se acumulan y se aprueban en bloque en pocas sesiones. A la izquierda, cuántas se aprobaron en cada sesión; a la derecha, cuántos días pasaron entre el ingreso del dictamen y la sesión.</p>
+  <div class="legend" id="lg-tipo2" style="margin:14px 0 0"></div>
+  <div class="two" style="margin-top:10px">
+    <div><h3>OD aprobadas por sesión</h3><div class="fig" id="ses"></div></div>
+    <div><h3 id="h-wait">Días de espera por tipo de asunto</h3><div class="fig" id="wait"></div></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2 id="h-com">Qué comisiones dictaminan más</h2>
+    <p class="lede">OD por comisión que emitió el dictamen y su resultado.</p>
+    <div class="legend" id="lg-res"></div>
+    <ol class="rows" id="com"></ol>
+    <p class="foot">Una OD con dictamen de dos comisiones se cuenta en cada una.</p>
+  </div>
+  <div>
+    <h2 id="h-aut">Senadores con más proyectos</h2>
+    <p class="lede">OD de proyectos de senadores, por primer firmante.</p>
+    <ol class="rows single" id="aut"></ol>
+    <p class="foot" id="aut-foot"></p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2 id="h-pend">OD publicadas que siguen sin tratarse</h2>
+  <p class="lede">Ordenadas por antigüedad del expediente. En amarillo, los que ingresaron al Senado hace más de dos años.</p>
+  <ol class="pend" id="pend"></ol>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Sobre los datos</h2>
+  <p class="lede">Fuente: documento «OD PUBLICADAS - 2026». El script <code>procesar_od_publicadas.py</code> lo lee, separa cada OD en campos y genera <code>od_publicadas.json</code>. También lo cruza con la hoja «OD 2020-2026» y con la hoja de sesiones.</p>
+  <ul class="issues" id="issues"></ul>
+</div></section>
+
+<div id="tip" role="tooltip"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-sankey@0.12.3/dist/d3-sankey.min.js"></script>
+<script>
+{
+const fmt = n => n.toLocaleString('es-AR');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+const tip = document.getElementById('tip');
+const showTip = (e, html) => { tip.innerHTML = html; tip.style.opacity = 1; tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; };
+const hideTip = () => tip.style.opacity = 0;
+const fdate = s => { const [y, m, d] = s.split('-'); return `${+d}/${+m}/${y}`; };
+const fdm = s => { const [, m, d] = s.split('-'); return `${+d}/${+m}`; };
+const ORI = ['Poder Ejecutivo', 'Senado', 'Diputados', 'Otros orígenes'];
+const TIP = ['Acuerdo (pliegos)', 'Declaración', 'Ley', 'Otros asuntos'];
+const TCOL = {'Acuerdo (pliegos)': 'var(--c7)', 'Declaración': 'var(--c4)', 'Ley': 'var(--c5)', 'Otros asuntos': 'var(--gray)'};
+const RES = ['Ley', 'Media sanción del Senado', 'Aprobada por el Senado', 'Sin tratar', 'Retirada del temario'];
+const RCOL = {'Ley': 'var(--c6)', 'Media sanción del Senado': 'var(--c1)', 'Aprobada por el Senado': 'var(--c3)', 'Sin tratar': 'var(--c2)', 'Retirada del temario': 'var(--gray)'};
+const TRATADA = r => r === 'Ley' || r === 'Media sanción del Senado' || r === 'Aprobada por el Senado';
+let O = [], J, st = {ori: 'all', tip: 'all'};
+
+const F = () => O.filter(o => (st.ori === 'all' || o.ori === st.ori) && (st.tip === 'all' || o.tg === st.tip));
+
+function seg(id, opts, key) {
+  const el = document.getElementById(id);
+  el.insertAdjacentHTML('beforeend', opts.map(([v, l]) => `<button type="button" data-v="${esc(v)}">${esc(l)}</button>`).join(''));
+  const sync = () => el.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === st[key]));
+  el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st[key] = b.dataset.v; sync(); render(); });
+  sync();
+}
+
+function sessionsOf(rs) {
+  const a = rs.filter(o => o.sesion && TRATADA(o.resultado));
+  return d3.rollups(a, v => v.length, o => o.sesion).sort((x, y) => x[0].localeCompare(y[0]));
+}
+
+function kpis(rs) {
+  const n = rs.length, tr = rs.filter(o => TRATADA(o.resultado)).length, ley = rs.filter(o => o.resultado === 'Ley').length;
+  const med = rs.filter(o => o.resultado === 'Media sanción del Senado').length, sin = rs.filter(o => o.resultado === 'Sin tratar').length;
+  const ds = rs.map(o => o.dias).filter(d => d != null), md = ds.length ? Math.round(d3.median(ds)) : 0;
+  const ss = sessionsOf(rs).sort((a, b) => b[1] - a[1]), top2 = ss.slice(0, 2), t2 = d3.sum(top2, d => d[1]);
+  const filtered = st.ori !== 'all' || st.tip !== 'all';
+  document.getElementById('headline').textContent = filtered
+    ? `Con este filtro hay ${fmt(n)} OD publicadas en 2026: se aprobó el ${pct(tr, n)} % y ${fmt(sin)} siguen sin tratarse`
+    : `El Senado publicó ${fmt(n)} OD en 2026 y aprobó el ${pct(tr, n)} %; ${pct(t2, tr)} % de lo aprobado salió de dos sesiones`;
+  document.getElementById('kpis').innerHTML = [
+    ['', fmt(n), 'OD publicadas'], ['', `${pct(tr, n)} %`, `aprobadas (${fmt(tr)})`],
+    ['key', top2.length ? `${pct(t2, tr)} %` : '–', top2.length ? `de lo aprobado, en ${top2.length === 1 ? 'una sesión' : 'dos sesiones'} (${top2.map(d => fdm(d[0])).sort().join(' y ')})` : 'sin sesiones'],
+    ['', fmt(ley), 'con sanción definitiva y número de ley'], ['', fmt(med), 'con media sanción, pasan a Diputados'],
+    ['', fmt(sin), 'sin tratar'], ['', `${fmt(md)} d`, 'de espera, mediana'],
+  ].map(([c, v, l]) => `<div class="kpi ${c}"><b>${v}</b><span>${esc(l)}</span></div>`).join('');
+}
+
+function sankey(rs) {
+  const el = document.getElementById('sankey'), W = el.clientWidth, H = el.clientHeight;
+  if (!rs.length) { el.innerHTML = '<p class="foot">Sin OD para este filtro.</p>'; return; }
+  const L = new Map(), add = (a, b, t, n) => { const k = `${a}>${b}>${t}`; L.set(k, (L.get(k) || 0) + n); };
+  rs.forEach(o => { add('0|' + o.ori, '1|' + o.tg, o.tg, 1); add('1|' + o.tg, '2|' + o.resultado, o.tg, 1); });
+  const ids = new Set(), links = [...L].map(([k, v]) => { const [s, t, tg] = k.split('>'); ids.add(s); ids.add(t); return {source: s, target: t, value: v, tg}; });
+  const lists = [ORI, TIP, RES], ord = id => +id[0] * 100 + lists[+id[0]].indexOf(id.slice(2));
+  const nodes = [...ids].sort((a, b) => ord(a) - ord(b)).map(id => ({id, col: +id[0], name: id.slice(2)}));
+  const small = W < 760, lab = small ? 190 : 230, left = small ? 128 : 150;
+  const sk = d3.sankey().nodeId(d => d.id).nodeWidth(12).nodePadding(14).nodeSort((a, b) => ord(a.id) - ord(b.id)).extent([[left, 8], [W - lab, H - 8]]);
+  const g = sk({nodes, links});
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`), tot = rs.length;
+  svg.append('g').attr('fill', 'none').selectAll('path').data(g.links).join('path').attr('d', d3.sankeyLinkHorizontal()).attr('stroke', d => TCOL[d.tg]).attr('stroke-opacity', .4).attr('stroke-width', d => Math.max(1, d.width))
+    .on('mousemove', (e, d) => showTip(e, `<b>${esc(d.tg)}</b><br>${esc(d.source.name)} → ${esc(d.target.name)}<br>${fmt(d.value)} OD`)).on('mouseleave', hideTip)
+    .on('mouseenter', function () { d3.select(this).attr('stroke-opacity', .75); }).on('mouseout', function () { d3.select(this).attr('stroke-opacity', .4); });
+  const ng = svg.append('g').selectAll('g').data(g.nodes).join('g');
+  ng.append('rect').attr('x', d => d.x0).attr('y', d => d.y0).attr('width', d => d.x1 - d.x0).attr('height', d => Math.max(1, d.y1 - d.y0)).attr('rx', 2)
+    .attr('fill', d => d.col === 1 ? TCOL[d.name] : d.col === 2 ? RCOL[d.name] : 'var(--node)')
+    .on('mousemove', (e, d) => showTip(e, `<b>${esc(d.name)}</b><br>${fmt(d.value)} OD · ${pct(d.value, tot)} %`)).on('mouseleave', hideTip);
+  ng.filter(d => d.y1 - d.y0 > 12 || d.col === 2).append('text').attr('x', d => d.col === 0 ? d.x0 - 8 : d.x1 + 8).attr('y', d => (d.y0 + d.y1) / 2).attr('dy', '.35em').attr('text-anchor', d => d.col === 0 ? 'end' : 'start')
+    .text(d => `${d.name} · ${fmt(d.value)}`);
+  const top = [...d3.rollup(rs, v => v.length, o => o.tg)].sort((a, b) => b[1] - a[1]);
+  document.getElementById('h-sankey').textContent = top.length > 1 ? `${top[0][0] === 'Acuerdo (pliegos)' ? 'Los acuerdos' : top[0][0] === 'Declaración' ? 'Las declaraciones' : top[0][0] === 'Ley' ? 'Los proyectos de ley' : 'Otros asuntos'} son el ${pct(top[0][1], tot)} % de las OD y ${top[1][0] === 'Declaración' ? 'las declaraciones' : top[1][0] === 'Acuerdo (pliegos)' ? 'los acuerdos' : top[1][0] === 'Ley' ? 'las leyes' : 'otros asuntos'}, el ${pct(top[1][1], tot)} %` : 'Destino de las OD publicadas';
+  el.replaceChildren(svg.node());
+}
+
+function sesiones(rs) {
+  const el = document.getElementById('ses'), W = el.clientWidth, H = el.clientHeight, m = {t: 22, r: 6, b: 26, l: 34};
+  const a = rs.filter(o => o.sesion && TRATADA(o.resultado)), dates = [...new Set(a.map(o => o.sesion))].sort();
+  if (!dates.length) { el.innerHTML = '<p class="foot">Sin OD aprobadas para este filtro.</p>'; return; }
+  const by = d3.group(a, o => o.sesion), x = d3.scaleBand().domain(dates).range([m.l, W - m.r]).paddingInner(.25);
+  const y = d3.scaleLinear().domain([0, d3.max(dates, d => by.get(d).length)]).nice(4).range([H - m.b, m.t]);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`), ax = svg.append('g').attr('class', 'axis');
+  y.ticks(4).forEach(t => { ax.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t)).attr('stroke', 'var(--rule)'); ax.append('text').attr('x', m.l - 5).attr('y', y(t)).attr('dy', '.35em').attr('text-anchor', 'end').text(t); });
+  dates.forEach((d, i) => { if (W >= 520 || i % 2 === 0) ax.append('text').attr('x', x(d) + x.bandwidth() / 2).attr('y', H - 8).attr('text-anchor', 'middle').text(fdm(d)); });
+  const g = svg.append('g');
+  dates.forEach(d => { let acc = 0; TIP.forEach(t => { const v = by.get(d).filter(o => o.tg === t).length; if (!v) return; g.append('rect').attr('x', x(d)).attr('width', x.bandwidth()).attr('y', y(acc + v)).attr('height', Math.max(0, y(acc) - y(acc + v) - 1)).attr('fill', TCOL[t]); acc += v; });
+    g.append('text').attr('x', x(d) + x.bandwidth() / 2).attr('y', y(acc) - 5).attr('text-anchor', 'middle').attr('font-weight', 700).text(acc); });
+  svg.append('g').selectAll('rect').data(dates).join('rect').attr('x', d => x(d) - x.step() * .12).attr('width', x.step()).attr('y', m.t).attr('height', H - m.b - m.t).attr('fill', 'transparent')
+    .on('mousemove', (e, d) => { const v = by.get(d); showTip(e, `<b>Sesión del ${fdate(d)}</b> · ${fmt(v.length)} OD<br>` + TIP.map(t => [t, v.filter(o => o.tg === t).length]).filter(r => r[1]).map(r => `${esc(r[0])}: ${r[1]}`).join('<br>')); }).on('mouseleave', hideTip);
+  el.replaceChildren(svg.node());
+}
+
+function espera(rs) {
+  const el = document.getElementById('wait'), W = el.clientWidth, H = el.clientHeight, m = {t: 8, r: 22, b: 26, l: W < 420 ? 74 : 110};
+  const a = rs.filter(o => o.dias != null), tips = TIP.filter(t => a.some(o => o.tg === t));
+  if (!tips.length) { el.innerHTML = '<p class="foot">Sin datos de espera para este filtro.</p>'; document.getElementById('h-wait').textContent = 'Días de espera por tipo de asunto'; return; }
+  const mx = d3.max(a, o => o.dias), x = d3.scaleLinear().domain([0, Math.ceil(mx / 50) * 50]).range([m.l, W - m.r]);
+  const y = d3.scaleBand().domain(tips).range([m.t, H - m.b]).padding(.15);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`), ax = svg.append('g').attr('class', 'axis');
+  x.ticks(5).forEach(t => { ax.append('line').attr('x1', x(t)).attr('x2', x(t)).attr('y1', m.t).attr('y2', H - m.b).attr('stroke', 'var(--rule)'); ax.append('text').attr('x', x(t)).attr('y', H - 8).attr('text-anchor', 'middle').text(t === 0 ? '0 días' : t); });
+  const short = {'Acuerdo (pliegos)': 'Acuerdos', 'Declaración': 'Declaraciones', 'Ley': 'Leyes', 'Otros asuntos': 'Otros asuntos'}, nar = {'Acuerdo (pliegos)': 'Acuerdos', 'Declaración': 'Declarac.', 'Ley': 'Leyes', 'Otros asuntos': 'Otros'};
+  const meds = [];
+  tips.forEach(t => {
+    const ds = a.filter(o => o.tg === t), md = d3.median(ds, o => o.dias), cy = y(t) + y.bandwidth() / 2; meds.push([t, md, ds.length]);
+    svg.append('text').attr('x', m.l - 8).attr('y', cy).attr('dy', '.35em').attr('text-anchor', 'end').text(W < 420 ? nar[t] : short[t]);
+    let s = 7 + t.length;
+    svg.append('g').selectAll('circle').data(ds).join('circle').attr('cx', o => x(o.dias)).attr('cy', () => { s = s * 16807 % 2147483647; return cy + ((s / 2147483647) - .5) * (y.bandwidth() - 14); }).attr('r', 3).attr('fill', TCOL[t]).attr('fill-opacity', .6)
+      .on('mousemove', (e, o) => showTip(e, `<b>OD ${o.od}/26</b> · ${o.dias} días<br>Dictamen: ${fdate(o.ingreso)}<br>Sesión: ${fdate(o.sesion)}`)).on('mouseleave', hideTip);
+    svg.append('line').attr('x1', x(md)).attr('x2', x(md)).attr('y1', y(t) + 2).attr('y2', y(t) + y.bandwidth() - 2).attr('stroke', 'var(--ink)').attr('stroke-width', 2.5);
+    svg.append('text').attr('x', Math.min(x(md) + 6, W - m.r - 60)).attr('y', y(t) + 11).attr('font-weight', 700).text(`${Math.round(md)} d`);
+  });
+  const hi = meds.reduce((p, q) => q[1] > p[1] ? q : p), lo = meds.reduce((p, q) => q[1] < p[1] ? q : p);
+  document.getElementById('h-wait').textContent = meds.length > 1 ? `${short[hi[0]]} esperan una mediana de ${Math.round(hi[1])} días; ${short[lo[0]].toLowerCase()}, ${Math.round(lo[1])}` : `${short[hi[0]]}: mediana de ${Math.round(hi[1])} días de espera`;
+  el.replaceChildren(svg.node());
+}
+
+function comisiones(rs) {
+  const by = new Map();
+  rs.forEach(o => (o.comisiones.length ? o.comisiones : ['Sin comisión indicada']).forEach(c => { if (!by.has(c)) by.set(c, []); by.get(c).push(o); }));
+  let rows = [...by].map(([c, v]) => ({c, v})).sort((p, q) => q.v.length - p.v.length);
+  if (rows.length > 12) { const rest = rows.slice(11), all = rest.flatMap(r => r.v); rows = rows.slice(0, 11).concat({c: `Otras comisiones (${rest.length})`, v: all, tip: rest.map(r => `${r.c}: ${r.v.length}`).join(' · ')}); }
+  const mx = d3.max(rows, r => r.v.length) || 1;
+  const cap = s => s.charAt(0) + s.slice(1).toLowerCase();
+  document.getElementById('com').innerHTML = rows.map(r => `<li title="${esc(r.tip || r.c)}"><span class="nm">${esc(r.c.startsWith('Sin ') || r.c.startsWith('Otras') ? r.c : cap(r.c))}</span><span class="track">${RES.map(k => { const n = r.v.filter(o => o.resultado === k).length; return n ? `<span title="${esc(k)}: ${n}" style="width:${100 * n / mx}%;background:${RCOL[k]}"></span>` : ''; }).join('')}</span><span class="v">${r.v.length}</span></li>`).join('') || '<li>Sin OD para este filtro.</li>';
+  const top = rows.find(r => !r.c.startsWith('Sin ') && !r.c.startsWith('Otras'));
+  document.getElementById('h-com').textContent = top ? `La Comisión de ${cap(top.c)} dictaminó ${pct(top.v.length, rs.length)} % de las OD` : 'Qué comisiones dictaminan más';
+}
+
+function autores(rs) {
+  const a = rs.filter(o => o.origen === 'Senado' && o.autor), n = rs.filter(o => o.origen === 'Senado').length;
+  const r = d3.rollups(a, v => v.length, o => o.autor).sort((p, q) => q[1] - p[1]).slice(0, 12), mx = r[0]?.[1] || 1;
+  document.getElementById('aut').innerHTML = r.map(([k, v]) => `<li title="${esc(k)}"><span class="nm">${esc(k)}</span><span class="track"><span style="width:${100 * v / mx}%"></span></span><span class="v">${v}</span></li>`).join('') || '<li>Sin proyectos de senadores para este filtro.</li>';
+  document.getElementById('h-aut').textContent = r.length ? `${r[0][0]} encabeza con ${r[0][1]} OD de proyectos propios` : 'Senadores con más proyectos';
+  document.getElementById('aut-foot').textContent = `${fmt(n)} OD son proyectos del Senado; en ${fmt(n - a.length)} el primer firmante no se pudo identificar (varios senadores o texto sin nombre).`;
+}
+
+function pendientes(rs) {
+  const p = rs.filter(o => o.resultado === 'Sin tratar').sort((a, b) => (a.anio_expediente ?? 99) - (b.anio_expediente ?? 99) || a.od - b.od);
+  document.getElementById('h-pend').textContent = `${fmt(p.length)} OD publicadas siguen sin tratarse${p.length ? `, ${pct(p.filter(o => o.anio_expediente && o.anio_expediente <= 24).length, p.length)} % con expediente de 2024 o anterior` : ''}`;
+  document.getElementById('pend').innerHTML = p.map(o => {
+    const old = o.anio_expediente != null && o.anio_expediente <= 24, an = o.anio_expediente == null ? 's/d' : (o.anio_expediente > 50 ? 1900 + o.anio_expediente : 2000 + o.anio_expediente);
+    return `<li><span class="n">${o.od}/26</span><span class="t" title="${esc(o.titulo)}">${esc(o.titulo.length > 170 ? o.titulo.slice(0, 167) + '…' : o.titulo)}<span class="m">${esc(o.expedientes.join(', ') || 'sin expediente')} · ${esc(o.comisiones.map(c => c.charAt(0) + c.slice(1).toLowerCase()).join(', ') || 'comisión sin indicar')}</span></span><span class="e ${old ? 'old' : ''}"><b>Expediente ${an}</b>dictamen ${o.ingreso ? fdate(o.ingreso) : 's/d'}</span></li>`;
+  }).join('') || '<li style="padding:14px 0;color:var(--ink2)">No hay OD sin tratar con este filtro.</li>';
+}
+
+function ranges(ns) { const out = []; let i = 0; while (i < ns.length) { let j = i; while (j + 1 < ns.length && ns[j + 1] === ns[j] + 1) j++; out.push(j > i ? `${ns[i]} a ${ns[j]}` : `${ns[i]}`); i = j + 1; } return out.join(', '); }
+
+function notes() {
+  const c = J.cruce, s = J.sesiones, sc = O.filter(o => !o.comisiones.length).map(o => o.od), inv = O.filter(o => !o.ingreso).map(o => o.od);
+  const items = [];
+  if (c) {
+    items.push(`Las ${fmt(c.en_doc)} OD del documento coinciden una a una con las ${fmt(c.en_hoja)} de 2026 de la hoja «OD 2020-2026».` + (c.estado_distinto.length ? ` Difiere el estado de ${c.estado_distinto.map(d => `la OD ${d.od} (el documento la da como ${d.doc.toLowerCase()} y la hoja como ${d.hoja.toLowerCase()})`).join(' y ')}.` : ''));
+    items.push(c.ley_distinta.length ? `Los números de ley no coinciden en ${c.ley_distinta.length} OD: ${c.ley_distinta.map(d => `${d.od} (documento ${d.doc}, hoja ${d.hoja || 'sin dato'})`).join(', ')}.` : 'Los números de ley de las OD del documento coinciden con los de la hoja.');
+  }
+  if (s && (s.doc_no_en_hoja.length || s.hoja_sin_od_en_doc.length)) items.push(`El documento usa fechas de sesión que no figuran en la hoja de sesiones: ${s.doc_no_en_hoja.map(d => `${fdate(d.fecha)} (${d.ods} OD)`).join(', ')}. Y la hoja tiene sesiones ordinarias sin ninguna OD en el documento: ${s.hoja_sin_od_en_doc.map(fdate).join(', ')}. Parecen ser las mismas sesiones con otra fecha: 14/5 y 15/5, 7/8 y 6/8, 26/10 y 29/10.`);
+  if (sc.length) items.push(`${sc.length} OD no indican el nombre de la comisión en el ingreso del dictamen (OD ${ranges(sc)}); se agrupan como «Sin comisión indicada».`);
+  if (inv.length) items.push(`OD ${inv.join(', ')}: la fecha de ingreso del dictamen es inválida o falta. Se excluye del cálculo de días de espera.`);
+  items.push('El ingreso del dictamen figura como día y mes, sin año. Se asume 2026, salvo que quede después de la sesión de aprobación: entonces se toma 2025.');
+  items.push('«Aprobada por el Senado» reúne las OD que se agotan en el Senado (acuerdos, declaraciones, comunicaciones). «Media sanción» son proyectos del Senado que pasan a Diputados; «Ley» son las que ya tienen número.');
+  document.getElementById('issues').innerHTML = items.map(t => `<li>${esc(t)}</li>`).join('');
+}
+
+function render() { const rs = F(); kpis(rs); sankey(rs); sesiones(rs); espera(rs); comisiones(rs); autores(rs); pendientes(rs); }
+
+fetch('od_publicadas.json').then(r => r.json()).then(j => {
+  J = j; document.getElementById('status').textContent = '';
+  O = j.ods.map(o => ({...o, ori: {'Poder Ejecutivo': 'Poder Ejecutivo', 'Senado': 'Senado', 'Diputados': 'Diputados'}[o.origen] || 'Otros orígenes', tg: TIP.includes(o.tipo) ? o.tipo : 'Otros asuntos'}));
+  seg('fOri', [['all', 'Todos'], ...ORI.map(v => [v, v])], 'ori');
+  seg('fTip', [['all', 'Todos'], ['Acuerdo (pliegos)', 'Acuerdos'], ['Declaración', 'Declaraciones'], ['Ley', 'Leyes'], ['Otros asuntos', 'Otros']], 'tip');
+  document.getElementById('lg-tipo').innerHTML = TIP.map(t => `<span><i style="background:${TCOL[t]}"></i>${t === 'Acuerdo (pliegos)' ? 'Acuerdos (pliegos)' : t === 'Declaración' ? 'Declaraciones' : t === 'Ley' ? 'Proyectos de ley' : t}</span>`).join('');
+  document.getElementById('lg-tipo2').innerHTML = document.getElementById('lg-tipo').innerHTML;
+  document.getElementById('lg-res').innerHTML = RES.map(t => `<span><i style="background:${RCOL[t]}"></i>${t}</span>`).join('');
+  notes(); render();
+  let raf; const ro = new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const rs = F(); sankey(rs); sesiones(rs); espera(rs); }); });
+  ['sankey', 'ses', 'wait'].forEach(id => ro.observe(document.getElementById(id)));
+}).catch(err => { document.getElementById('status').textContent = 'No se pudieron cargar los datos: ' + err.message; });
+}
+</script>

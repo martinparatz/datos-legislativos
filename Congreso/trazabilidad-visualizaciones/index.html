@@ -1,0 +1,271 @@
+<meta charset="utf-8">
+<title>Trazabilidad de leyes 1983-2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: base de leyes para publicar en GitHub Pages, hermana de OD, Leyes y Sesiones
+   IDEA el registro oficial de leyes: ficha por ley y series de cómo se sancionan
+   PICTURE columnas 100 % por año con el peso del Poder Ejecutivo, luego tres paneles de trámite y el buscador
+   COLOUR blanco, tinta #101418, amarillo #ffd84a solo en la cifra clave, paleta categórica validada
+   TYPE Manrope 800 títulos + Manrope texto
+   LAYOUT título y cifras, filtros fijos, gráfico de autoría ancho, tres paneles en fila, buscador a todo el ancho; en teléfono apilado */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eceef0);--ink2:light-dark(#5b6370,#9aa3ad);--rule:light-dark(#e3e6ea,#2a3038);--panel:light-dark(#f4f5f7,#181d24);--slab:#ffd84a;--slabink:#101418;
+--c1:light-dark(#257de0,#338ced);--c2:light-dark(#f47230,#e76624);--c3:light-dark(#00b894,#00a888);--gray:light-dark(#b9c0c8,#4a525c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.02em;font-weight:800;margin:0 0 12px;max-width:30ch}
+h2{font-size:22px;line-height:1.2;letter-spacing:-.01em;font-weight:800;margin:0 0 6px;max-width:46ch}
+h3{font-size:16px;line-height:1.3;margin:0 0 2px}
+.lede{color:var(--ink2);margin:0;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin:24px 0 0}
+.kpi{border-top:3px solid var(--ink);padding:10px 0 0}
+.kpi b{display:inline-block;font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{display:block;color:var(--ink2);font-size:14px}
+.kpi.key b{background:var(--slab);color:var(--slabink);padding:0 8px;margin-left:-8px}
+.filters{padding-block:12px;border-block:1px solid var(--rule);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.frow{display:flex;flex-wrap:wrap;gap:10px 28px;max-width:1240px;margin:0 auto}
+.seg{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.seg>span{font-size:14px;color:var(--ink2);margin-right:6px}
+.seg button{font:inherit;font-size:14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 10px;min-height:36px;cursor:pointer}
+.seg button:hover{border-color:var(--ink2)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+section+section{border-top:1px solid var(--rule)}
+.fig{position:relative}
+.fig svg{display:block;width:100%;height:100%}
+#comp{height:340px;margin-top:12px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+.three .fig{height:210px;margin-top:8px}
+.small{font-size:14px;color:var(--ink2);margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:12px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.search{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.search input{font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--ink2);border-radius:6px;background:var(--bg);color:var(--ink);flex:1 1 280px}
+.search select{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--ink2);border-radius:6px;background:var(--bg);color:var(--ink)}
+#count{font-size:14px;color:var(--ink2);margin:10px 0 0}
+.res{list-style:none;margin:8px 0 0;padding:0}
+.res li{border-bottom:1px solid var(--rule)}
+.res button.row{all:unset;box-sizing:border-box;display:grid;grid-template-columns:5.2em 3.4em minmax(0,1fr);gap:4px 14px;width:100%;padding:10px 4px;cursor:pointer}
+.res button.row:hover{background:var(--panel)}
+.res button.row:focus-visible{outline:2px solid var(--c1)}
+.res .n{font-weight:800;font-variant-numeric:tabular-nums}
+.res .y{color:var(--ink2);font-variant-numeric:tabular-nums}
+.res .x{font-size:15px;line-height:1.4}
+.res .meta{display:block;font-size:13px;color:var(--ink2);margin-top:3px}
+.res .det{padding:4px 4px 14px calc(8.6em + 28px);font-size:14px;display:grid;gap:4px}
+.res .det b{font-weight:700}
+mark{background:var(--slab);color:var(--slabink);padding:0 1px}
+.more{font:inherit;font-size:14px;margin-top:12px;border:1px solid var(--ink2);background:var(--bg);color:var(--ink);border-radius:6px;padding:8px 14px;cursor:pointer;min-height:40px}
+svg text{font:13px Manrope,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+svg .axis text{fill:var(--ink2);stroke:none}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.45;padding:8px 10px;border-radius:6px;max-width:300px;z-index:20;opacity:0;transition:opacity .1s}
+.issues{columns:2 22em;column-gap:32px;font-size:15px;padding-left:18px;margin:10px 0 0}
+.issues li{margin-bottom:6px;break-inside:avoid}
+details{margin-top:12px;font-size:14px}
+details ul{columns:2 20em;padding-left:18px}
+code{font-size:14px;background:var(--panel);padding:1px 5px;border-radius:4px}
+@media(max-width:900px){.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.res button.row{grid-template-columns:4.6em minmax(0,1fr)}.res .y{display:none}.res .det{padding-left:4px}#comp{height:300px}}
+@media(prefers-reduced-motion:reduce){#tip{transition:none}}
+</style>
+
+<div class="band"><div class="wrap">
+  <h1 id="headline">Trazabilidad de las leyes sancionadas, 1983-2026</h1>
+  <p class="lede">Ficha de cada ley desde la 23.040: cámara de origen, autoría, cómo se votó en cada cámara y cuánto tardó. <span id="status">Cargando 4.803 leyes…</span></p>
+  <div class="kpis" id="kpis"></div>
+</div></div>
+
+<div class="filters"><div class="frow">
+  <div class="seg" id="fCam"><span>Cámara de origen</span></div>
+  <div class="seg" id="fAut"><span>Autoría</span></div>
+</div></div>
+
+<section class="band"><div class="wrap">
+  <h2 id="h-comp">Quién impulsa las leyes, año por año</h2>
+  <p class="lede">Proporción de las leyes de cada año según autoría o cámara de origen. Tocá un año para ver sus leyes en el buscador.</p>
+  <div class="seg" id="fVer" style="margin-top:14px"><span>Ver por</span></div>
+  <div class="legend" id="lg-comp"></div>
+  <div class="fig" id="comp"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2 id="h-ruta">Cómo se sancionan</h2>
+  <p class="lede">Tres medidas del trámite por año de sanción, calculadas a partir del texto de cada sanción.</p>
+  <div class="three">
+    <div><h3>Votadas sobre tablas</h3><p class="small">% de leyes votadas sin dictamen en al menos una cámara</p><div class="fig" id="p1"></div></div>
+    <div><h3>Volvieron a la cámara de origen</h3><p class="small">% de leyes con tercera instancia (la revisora las modificó)</p><div class="fig" id="p2"></div></div>
+    <div><h3>Días de trámite</h3><p class="small">Mediana de días entre la primera y la última sanción</p><div class="fig" id="p3"></div></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Buscador de leyes</h2>
+  <p class="lede">Buscá por palabra del extracto, número de ley o autor. Tocá una ley para ver su trámite.</p>
+  <div class="search">
+    <input id="q" type="search" placeholder="Ej.: jubilaciones, 27.742, Pichetto" aria-label="Buscar leyes" autocomplete="off">
+    <select id="fYear" aria-label="Año de sanción"><option value="">Todos los años</option></select>
+  </div>
+  <p id="count"></p>
+  <ol class="res" id="res"></ol>
+  <button class="more" id="more" type="button" hidden>Mostrar 50 más</button>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Sobre los datos</h2>
+  <p class="lede">Fuente: hoja «COMPLETO» de «TRAZABILIDAD DE PUBLICACIÓN DE LEYES SANCIONADAS 1983-2026». El script <code>procesar_trazabilidad.py</code> genera <code>traz_leyes.json</code> con una ley por fila. No publica los nombres de quienes hicieron los controles internos.</p>
+  <ul class="issues" id="issues"></ul>
+  <details><summary id="sum-av">Fechas a revisar en la hoja</summary><ul id="avisos"></ul></details>
+</div></section>
+
+<div id="tip" role="tooltip"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const fmt = (n, d = 0) => n.toLocaleString('es-AR', {minimumFractionDigits: d, maximumFractionDigits: d});
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
+const tip = document.getElementById('tip');
+const showTip = (e, html) => { tip.innerHTML = html; tip.style.opacity = 1; tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; };
+const hideTip = () => tip.style.opacity = 0;
+const AUT = ['Poder Ejecutivo', 'Legisladores', 'Comisiones y otros'];
+const CAM = ['Diputados', 'Senado'];
+const COL = {'Poder Ejecutivo': 'var(--c2)', 'Legisladores': 'var(--c1)', 'Comisiones y otros': 'var(--gray)', 'Diputados': 'var(--c1)', 'Senado': 'var(--c3)'};
+let L = [], YEARS = [], st = {cam: 'all', aut: 'all', ver: 'aut', q: '', year: '', shown: 50, open: null};
+
+const base = () => L.filter(l => (st.cam === 'all' || l.camara === st.cam) && (st.aut === 'all' || l.autor_tipo === st.aut));
+
+function seg(id, opts, key, cb) {
+  const el = document.getElementById(id);
+  el.insertAdjacentHTML('beforeend', opts.map(([v, l]) => `<button type="button" data-v="${esc(v)}">${esc(l)}</button>`).join(''));
+  const sync = () => el.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === st[key]));
+  el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st[key] = b.dataset.v; sync(); cb(); });
+  sync();
+}
+
+function kpis(B) {
+  const n = B.length, pe = B.filter(l => l.autor_tipo === 'Poder Ejecutivo').length;
+  const tab = B.filter(l => l.via_origen === 'Sobre tablas' || l.via_revisora === 'Sobre tablas').length;
+  const ter = B.filter(l => l.tercera).length, ds = B.map(l => l.dias).filter(d => d != null), med = ds.length ? d3.median(ds) : 0;
+  const lab = st.cam === 'all' && st.aut === 'all' ? 'desde 1983' : `con este filtro`;
+  document.getElementById('headline').textContent = st.aut === 'all'
+    ? `El Poder Ejecutivo impulsó el ${Math.round(100 * pe / n)} % de las ${fmt(n)} leyes ${lab}; la mitad tardó más de ${fmt(Math.round(med))} días en sancionarse`
+    : `${fmt(n)} leyes de ${st.aut.toLowerCase()} ${lab}; la mitad tardó más de ${fmt(Math.round(med))} días en sancionarse`;
+  document.getElementById('kpis').innerHTML = [
+    ['', fmt(n), 'leyes'], ['', `${Math.round(100 * pe / n)} %`, 'de autoría del Poder Ejecutivo'],
+    ['key', fmt(Math.round(med)), 'días de trámite (mediana)'], ['', `${Math.round(100 * tab / n)} %`, 'votadas sobre tablas en alguna cámara'],
+    ['', fmt(ter), 'volvieron a la cámara de origen'],
+  ].map(([c, v, l]) => `<div class="kpi ${c}"><b>${v}</b><span>${esc(l)}</span></div>`).join('');
+}
+
+function comp(B) {
+  const el = document.getElementById('comp'), W = el.clientWidth, H = el.clientHeight, m = {t: 10, r: 8, b: 26, l: 40};
+  const cats = st.ver === 'aut' ? AUT : CAM, field = st.ver === 'aut' ? 'autor_tipo' : 'camara';
+  document.getElementById('lg-comp').innerHTML = cats.map(c => `<span><i style="background:${COL[c]}"></i>${c}</span>`).join('');
+  const x = d3.scaleBand().domain(YEARS).range([m.l, W - m.r]).paddingInner(.18), y = d3.scaleLinear().domain([0, 1]).range([H - m.b, m.t]);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`), ax = svg.append('g').attr('class', 'axis');
+  [0, .25, .5, .75, 1].forEach(t => { ax.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t)).attr('stroke', 'var(--rule)'); ax.append('text').attr('x', m.l - 6).attr('y', y(t)).attr('dy', '.35em').attr('text-anchor', 'end').text(`${t * 100}%`); });
+  const step = W < 520 ? 10 : W < 900 ? 5 : 3;
+  YEARS.filter(yy => (yy - 1983) % step === 0).forEach(yy => ax.append('text').attr('x', x(yy) + x.bandwidth() / 2).attr('y', H - 7).attr('text-anchor', 'middle').text(yy));
+  const by = d3.group(B, l => l.anio), g = svg.append('g');
+  const cols = [];
+  YEARS.forEach(yy => { const ls = by.get(yy) || []; let acc = 0; const parts = cats.map(c => { const v = ls.filter(l => l[field] === c).length; const p = {c, v, y0: acc / (ls.length || 1)}; acc += v; p.y1 = acc / (ls.length || 1); return p; });
+    cols.push({yy, n: ls.length, parts});
+    parts.forEach(p => { if (p.v) g.append('rect').attr('x', x(yy)).attr('width', x.bandwidth()).attr('y', y(p.y1)).attr('height', Math.max(0, y(p.y0) - y(p.y1) - 1)).attr('fill', COL[p.c]).attr('opacity', st.year && +st.year !== yy ? .35 : 1); }); });
+  svg.append('g').selectAll('rect').data(cols).join('rect').attr('x', d => x(d.yy) - x.step() * .09).attr('width', x.step()).attr('y', m.t).attr('height', H - m.b - m.t).attr('fill', 'transparent').style('cursor', 'pointer')
+    .on('mousemove', (e, d) => showTip(e, `<b>${d.yy}</b> · ${fmt(d.n)} leyes<br>` + d.parts.map(p => `${esc(p.c)}: ${fmt(p.v)} (${d.n ? Math.round(100 * p.v / d.n) : 0} %)`).join('<br>')))
+    .on('mouseleave', hideTip).on('click', (e, d) => { st.year = st.year === String(d.yy) ? '' : String(d.yy); document.getElementById('fYear').value = st.year; st.shown = 50; renderAll(); document.getElementById('q').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'}); });
+  el.replaceChildren(svg.node());
+  if (st.ver === 'aut') {
+    const yN = YEARS[YEARS.length - 1], share = ys => { const ls = B.filter(l => ys.includes(l.anio)); return ls.length ? ls.filter(l => l.autor_tipo === 'Poder Ejecutivo').length / ls.length : 0; };
+    const late = share([yN - 2, yN - 1, yN]), prev = share([yN - 6, yN - 5, yN - 4, yN - 3]), all = share(YEARS);
+    document.getElementById('h-comp').textContent = `En ${yN - 2}-${yN} el Poder Ejecutivo impulsó el ${Math.round(late * 100)} % de las leyes; en ${yN - 6}-${yN - 3}, el ${Math.round(prev * 100)} %, y desde 1983, el ${Math.round(all * 100)} %`;
+  } else {
+    const sen = B.filter(l => l.camara === 'Senado').length;
+    document.getElementById('h-comp').textContent = `El ${Math.round(100 * sen / (B.length || 1))} % de estas leyes empezó su trámite en el Senado`;
+  }
+}
+
+function panel(id, B, fn, unit, color) {
+  const el = document.getElementById(id), W = el.clientWidth, H = el.clientHeight, m = {t: 18, r: 6, b: 22, l: 42};
+  const by = d3.group(B, l => l.anio), vals = YEARS.map(yy => ({yy, v: by.get(yy) ? fn(by.get(yy)) : null, n: (by.get(yy) || []).length}));
+  const mx = d3.max(vals, d => d.v) || 1;
+  const x = d3.scaleBand().domain(YEARS).range([m.l, W - m.r]).paddingInner(.25), y = d3.scaleLinear().domain([0, mx]).nice(4).range([H - m.b, m.t]);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`), ax = svg.append('g').attr('class', 'axis');
+  y.ticks(4).forEach(t => { ax.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t)).attr('stroke', 'var(--rule)'); ax.append('text').attr('x', m.l - 5).attr('y', y(t)).attr('dy', '.35em').attr('text-anchor', 'end').text(unit === '%' ? `${t}%` : fmt(t)); });
+  YEARS.filter(yy => (yy - 1983) % 10 === 0 || yy === 2023 && W > 300).forEach(yy => ax.append('text').attr('x', x(yy) + x.bandwidth() / 2).attr('y', H - 5).attr('text-anchor', 'middle').text(yy));
+  svg.append('g').selectAll('rect').data(vals.filter(d => d.v != null)).join('rect').attr('x', d => x(d.yy)).attr('width', x.bandwidth()).attr('y', d => y(d.v)).attr('height', d => y(0) - y(d.v)).attr('rx', 1.5)
+    .attr('fill', color).attr('opacity', d => st.year && +st.year !== d.yy ? .3 : 1);
+  svg.append('g').selectAll('rect').data(vals).join('rect').attr('x', d => x(d.yy) - x.step() * .12).attr('width', x.step()).attr('y', m.t).attr('height', H - m.b - m.t).attr('fill', 'transparent')
+    .on('mousemove', (e, d) => showTip(e, `<b>${d.yy}</b> · ${d.v == null ? 'sin datos' : unit === '%' ? fmt(d.v, 1) + ' %' : fmt(Math.round(d.v)) + ' días'}<br>${fmt(d.n)} leyes`)).on('mouseleave', hideTip);
+  const last = vals.filter(d => d.v != null).slice(-1)[0];
+  if (last) svg.append('text').attr('x', W - m.r).attr('y', 12).attr('text-anchor', 'end').attr('font-weight', 700).text(`${last.yy}: ${unit === '%' ? fmt(last.v, 0) + ' %' : fmt(Math.round(last.v)) + ' días'}`);
+  el.replaceChildren(svg.node());
+}
+
+function ruta(B) {
+  panel('p1', B, ls => 100 * ls.filter(l => l.via_origen === 'Sobre tablas' || l.via_revisora === 'Sobre tablas').length / ls.length, '%', 'var(--c1)');
+  panel('p2', B, ls => 100 * ls.filter(l => l.tercera).length / ls.length, '%', 'var(--c1)');
+  panel('p3', B, ls => { const d = ls.map(l => l.dias).filter(v => v != null); return d.length ? d3.median(d) : null; }, 'd', 'var(--c1)');
+}
+
+function hl(text, q) {
+  const t = esc(text); if (!q) return t;
+  const n = norm(text); const i = n.indexOf(q); if (i < 0) return t;
+  return esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + q.length)) + '</mark>' + esc(text.slice(i + q.length));
+}
+
+function search(B) {
+  const q = norm(st.q.trim()), qn = q.replace(/\./g, '');
+  let R = B.filter(l => (!st.year || l.anio === +st.year) && (!q || l._s.includes(q) || (qn && /^\d+$/.test(qn) && String(l.ley).startsWith(qn))));
+  R = R.slice().sort((a, b) => b.ley - a.ley);
+  document.getElementById('count').textContent = `${fmt(R.length)} leyes${st.year ? ' en ' + st.year : ''}${q ? ` con «${st.q.trim()}»` : ''}. Más recientes primero.`;
+  const show = R.slice(0, st.shown);
+  document.getElementById('res').innerHTML = show.map(l => `<li><button class="row" type="button" data-ley="${l.ley}" aria-expanded="${st.open === l.ley}"><span class="n">${fmt(l.ley)}</span><span class="y">${l.anio}</span><span class="x">${hl(l.extracto, q)}<span class="meta">${esc(l.camara)} · ${hl(l.autoria || l.autor_tipo, q)}${l.veto ? ' · Veto ' + l.veto.toLowerCase() : ''}${l.dias != null ? ` · ${fmt(l.dias)} días` : ''}</span></span></button>${st.open === l.ley ? `<div class="det">
+    <div><b>Cámara de origen:</b> ${esc(l.sancion_origen || 'sin dato')}</div><div><b>Cámara revisora:</b> ${esc(l.sancion_revisora || 'sin dato')}</div>
+    ${l.sancion_tercera ? `<div><b>Tercera instancia:</b> ${esc(l.sancion_tercera)}</div>` : ''}${l.observaciones ? `<div><b>Observaciones:</b> ${esc(l.observaciones)}</div>` : ''}
+    <div><b>Control interno:</b> ${l.controlado ? 'completo' : 'pendiente'}</div></div>` : ''}</li>`).join('') || '<li style="padding:14px 4px;color:var(--ink2)">No hay leyes con esa búsqueda. Probá con otra palabra o quitá el filtro de año.</li>';
+  const more = document.getElementById('more'); more.hidden = R.length <= st.shown;
+}
+
+function renderAll() { const B = base(); kpis(B); comp(B); ruta(B); search(B); }
+
+const bar = document.getElementById('status');
+fetch('traz_leyes.json').then(async r => {
+  const rd = r.body.getReader(); const parts = []; let got = 0;
+  for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; bar.textContent = `Cargando leyes… ${fmt(got / 1e6, 1)} MB`; }
+  return JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
+}).then(J => {
+  L = J.leyes.map(a => { const o = {}; J.campos.forEach((c, i) => o[c] = a[i]); o._s = norm(`${o.extracto} ${o.autoria} ${o.ley}`); return o; });
+  YEARS = d3.range(d3.min(L, l => l.anio), d3.max(L, l => l.anio) + 1);
+  bar.textContent = '';
+  document.getElementById('fYear').insertAdjacentHTML('beforeend', YEARS.slice().reverse().map(y => `<option value="${y}">${y}</option>`).join(''));
+  seg('fCam', [['all', 'Todas'], ...CAM.map(c => [c, c])], 'cam', () => { st.shown = 50; renderAll(); });
+  seg('fAut', [['all', 'Todas'], ...AUT.map(c => [c, c])], 'aut', () => { st.shown = 50; renderAll(); });
+  seg('fVer', [['aut', 'Autoría'], ['cam', 'Cámara de origen']], 'ver', () => comp(base()));
+  let t; document.getElementById('q').addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => { st.q = e.target.value; st.shown = 50; search(base()); }, 150); });
+  document.getElementById('fYear').addEventListener('change', e => { st.year = e.target.value; st.shown = 50; renderAll(); });
+  document.getElementById('more').addEventListener('click', () => { st.shown += 50; search(base()); });
+  document.getElementById('res').addEventListener('click', e => { const b = e.target.closest('button.row'); if (!b) return; const n = +b.dataset.ley; st.open = st.open === n ? null : n; search(base()); });
+  const nc = L.filter(l => !l.controlado).length, ve = L.filter(l => l.veto).length;
+  document.getElementById('issues').innerHTML = [
+    `Están las ${fmt(L.length)} leyes, de la ${fmt(L[0].ley)} a la ${fmt(L[L.length - 1].ley)}, sin huecos ni números repetidos. 34 números (27.563 y 27.672 a 27.704) están cargados como número y no como texto «27.563»: conviene unificarlos.`,
+    `«Sobre tablas», «Orden del Día» y «tercera instancia» se leen del texto de cada sanción. En ${fmt(L.filter(l => l.via_origen === 'Sin dato').length)} leyes el texto de la cámara de origen no dice cómo se votó.`,
+    'Los días de trámite van de la primera a la última fecha de las tres sanciones. Leyes con mucho tiempo en espera, como la 27.748 (aprobada por el Senado en 1998 y por Diputados en 2024), suben el promedio; por eso se usa la mediana.',
+    `${fmt(nc)} leyes no tienen los tres controles internos cargados (texto, datos y revisión).`,
+    `${fmt(ve)} leyes tienen un veto anotado en observaciones; es un registro incompleto, no el total de vetos.`,
+    'Autoría: «Legisladores» incluye toda autoría con nombre de diputado o senador; «Comisiones y otros» reúne comisiones, ministerios y oficiales varios.',
+  ].map(s => `<li>${esc(s)}</li>`).join('');
+  document.getElementById('sum-av').textContent = `${J.avisos.length} fechas a revisar en la hoja`;
+  document.getElementById('avisos').innerHTML = J.avisos.map(a => `<li>${esc(a)}</li>`).join('');
+  renderAll();
+  let raf; const ro = new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const B = base(); comp(B); ruta(B); }); });
+  ['comp', 'p1', 'p2', 'p3'].forEach(id => ro.observe(document.getElementById(id)));
+}).catch(err => { bar.textContent = 'No se pudieron cargar los datos: ' + err.message; });
+}
+</script>

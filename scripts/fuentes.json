@@ -1,0 +1,7 @@
+{
+  "leyes":        {"id": "1atIsoIP8Gs4YjHrGOVo24jmzlkYgircP", "tipo": "archivo", "destino": "data/leyes.xlsx"},
+  "trazabilidad": {"id": "1le3C_mfVUr_Dv6Xfq6z5aCTu3C8-FIK9", "tipo": "archivo", "destino": "data/traz.xlsx"},
+  "od_publicadas":{"id": "1OzsGKwCXfEcoSr5QA_RMYENFUVID4_EB", "tipo": "archivo", "destino": "data/od_publicadas.docx"},
+  "od":           {"id": "1RSriHYT0xFZwoqQOrl3KsOtOZA0vzxpOdvool5mwkns", "tipo": "hoja", "pestana": null, "destino": "data/od.csv"},
+  "sesiones":     {"id": "1kL9-roOKRKn0VQ4zrhHSu5Jpf93eS2HIOtBiB5jaGr4", "tipo": "hoja", "pestana": "SESIONES TOTALES", "destino": "data/sesiones.csv"}
+}

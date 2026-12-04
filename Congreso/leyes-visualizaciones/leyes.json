@@ -1,0 +1,578 @@
+{
+ "meta": {
+  "fuente": "Cantidad de Leyes Sancionadas - 1983-2026.xlsx",
+  "corte": "2026-12-03",
+  "total_leyes": 4803,
+  "primera": 23040,
+  "ultima": 27842
+ },
+ "anual": [
+  {
+   "anio": 1983,
+   "leyes": 2,
+   "desde": 23040,
+   "hasta": 23041,
+   "presidencia": "Alfonsín"
+  },
+  {
+   "anio": 1984,
+   "leyes": 128,
+   "desde": 23042,
+   "hasta": 23169,
+   "presidencia": "Alfonsín"
+  },
+  {
+   "anio": 1985,
+   "leyes": 138,
+   "desde": 23170,
+   "hasta": 23307,
+   "presidencia": "Alfonsín"
+  },
+  {
+   "anio": 1986,
+   "leyes": 187,
+   "desde": 23308,
+   "hasta": 23494,
+   "presidencia": "Alfonsín"
+  },
+  {
+   "anio": 1987,
+   "leyes": 53,
+   "desde": 23495,
+   "hasta": 23547,
+   "presidencia": "Alfonsín"
+  },
+  {
+   "anio": 1988,
+   "leyes": 114,
+   "desde": 23548,
+   "hasta": 23661,
+   "presidencia": "Alfonsín"
+  },
+  {
+   "anio": 1989,
+   "leyes": 23,
+   "desde": 23662,
+   "hasta": 23684,
+   "presidencia": "Alfonsín"
+  },
+  {
+   "anio": 1989,
+   "leyes": 86,
+   "desde": 23685,
+   "hasta": 23770,
+   "presidencia": "Menem"
+  },
+  {
+   "anio": 1990,
+   "leyes": 133,
+   "desde": 23771,
+   "hasta": 23903,
+   "presidencia": "Menem"
+  },
+  {
+   "anio": 1991,
+   "leyes": 167,
+   "desde": 23904,
+   "hasta": 24070,
+   "presidencia": "Menem"
+  },
+  {
+   "anio": 1992,
+   "leyes": 121,
+   "desde": 24071,
+   "hasta": 24191,
+   "presidencia": "Menem"
+  },
+  {
+   "anio": 1993,
+   "leyes": 119,
+   "desde": 24192,
+   "hasta": 24310,
+   "presidencia": "Menem"
+  },
+  {
+   "anio": 1994,
+   "leyes": 139,
+   "desde": 24311,
+   "hasta": 24449,
+   "presidencia": "Menem"
+  },
+  {
+   "anio": 1995,
+   "leyes": 177,
+   "desde": 24450,
+   "hasta": 24626,
+   "presidencia": "Menem"
+  },
+  {
+   "anio": 1996,
+   "leyes": 152,
+   "desde": 24627,
+   "hasta": 24778,
+   "presidencia": "Menem"
+  },
+  {
+   "anio": 1997,
+   "leyes": 161,
+   "desde": 24779,
+   "hasta": 24939,
+   "presidencia": "Menem"
+  },
+  {
+   "anio": 1998,
+   "leyes": 143,
+   "desde": 24940,
+   "hasta": 25082,
+   "presidencia": "Menem"
+  },
+  {
+   "anio": 1999,
+   "leyes": 150,
+   "desde": 25083,
+   "hasta": 25232,
+   "presidencia": "Menem"
+  },
+  {
+   "anio": 1999,
+   "leyes": 8,
+   "desde": 25233,
+   "hasta": 25240,
+   "presidencia": "De la Rúa"
+  },
+  {
+   "anio": 2000,
+   "leyes": 163,
+   "desde": 25241,
+   "hasta": 25403,
+   "presidencia": "De la Rúa"
+  },
+  {
+   "anio": 2001,
+   "leyes": 152,
+   "desde": 25404,
+   "hasta": 25555,
+   "presidencia": "De la Rúa"
+  },
+  {
+   "anio": 2001,
+   "leyes": 2,
+   "desde": 25556,
+   "hasta": 25557,
+   "presidencia": "Rodríguez Saá"
+  },
+  {
+   "anio": 2002,
+   "leyes": 168,
+   "desde": 25558,
+   "hasta": 25725,
+   "presidencia": "Duhalde"
+  },
+  {
+   "anio": 2003,
+   "leyes": 13,
+   "desde": 25726,
+   "hasta": 25738,
+   "presidencia": "Duhalde"
+  },
+  {
+   "anio": 2003,
+   "leyes": 138,
+   "desde": 25739,
+   "hasta": 25876,
+   "presidencia": "N. Kirchner"
+  },
+  {
+   "anio": 2004,
+   "leyes": 139,
+   "desde": 25877,
+   "hasta": 26015,
+   "presidencia": "N. Kirchner"
+  },
+  {
+   "anio": 2005,
+   "leyes": 64,
+   "desde": 26016,
+   "hasta": 26079,
+   "presidencia": "N. Kirchner"
+  },
+  {
+   "anio": 2006,
+   "leyes": 141,
+   "desde": 26080,
+   "hasta": 26220,
+   "presidencia": "N. Kirchner"
+  },
+  {
+   "anio": 2007,
+   "leyes": 118,
+   "desde": 26221,
+   "hasta": 26338,
+   "presidencia": "N. Kirchner"
+  },
+  {
+   "anio": 2007,
+   "leyes": 13,
+   "desde": 26339,
+   "hasta": 26351,
+   "presidencia": "C. F. de Kirchner"
+  },
+  {
+   "anio": 2008,
+   "leyes": 126,
+   "desde": 26352,
+   "hasta": 26477,
+   "presidencia": "C. F. de Kirchner"
+  },
+  {
+   "anio": 2009,
+   "leyes": 111,
+   "desde": 26478,
+   "hasta": 26588,
+   "presidencia": "C. F. de Kirchner"
+  },
+  {
+   "anio": 2010,
+   "leyes": 70,
+   "desde": 26589,
+   "hasta": 26658,
+   "presidencia": "C. F. de Kirchner"
+  },
+  {
+   "anio": 2011,
+   "leyes": 79,
+   "desde": 26659,
+   "hasta": 26737,
+   "presidencia": "C. F. de Kirchner"
+  },
+  {
+   "anio": 2012,
+   "leyes": 105,
+   "desde": 26738,
+   "hasta": 26842,
+   "presidencia": "C. F. de Kirchner"
+  },
+  {
+   "anio": 2013,
+   "leyes": 87,
+   "desde": 26843,
+   "hasta": 26929,
+   "presidencia": "C. F. de Kirchner"
+  },
+  {
+   "anio": 2014,
+   "leyes": 194,
+   "desde": 26930,
+   "hasta": 27123,
+   "presidencia": "C. F. de Kirchner"
+  },
+  {
+   "anio": 2015,
+   "leyes": 124,
+   "desde": 27124,
+   "hasta": 27247,
+   "presidencia": "C. F. de Kirchner"
+  },
+  {
+   "anio": 2016,
+   "leyes": 100,
+   "desde": 27248,
+   "hasta": 27347,
+   "presidencia": "Macri"
+  },
+  {
+   "anio": 2017,
+   "leyes": 87,
+   "desde": 27348,
+   "hasta": 27434,
+   "presidencia": "Macri"
+  },
+  {
+   "anio": 2018,
+   "leyes": 66,
+   "desde": 27435,
+   "hasta": 27500,
+   "presidencia": "Macri"
+  },
+  {
+   "anio": 2019,
+   "leyes": 39,
+   "desde": 27501,
+   "hasta": 27539,
+   "presidencia": "Macri"
+  },
+  {
+   "anio": 2019,
+   "leyes": 2,
+   "desde": 27540,
+   "hasta": 27541,
+   "presidencia": "A. Fernández"
+  },
+  {
+   "anio": 2020,
+   "leyes": 70,
+   "desde": 27542,
+   "hasta": 27611,
+   "presidencia": "A. Fernández"
+  },
+  {
+   "anio": 2021,
+   "leyes": 56,
+   "desde": 27612,
+   "hasta": 27667,
+   "presidencia": "A. Fernández"
+  },
+  {
+   "anio": 2022,
+   "leyes": 37,
+   "desde": 27668,
+   "hasta": 27704,
+   "presidencia": "A. Fernández"
+  },
+  {
+   "anio": 2023,
+   "leyes": 34,
+   "desde": 27705,
+   "hasta": 27738,
+   "presidencia": "A. Fernández"
+  },
+  {
+   "anio": 2024,
+   "leyes": 44,
+   "desde": 27739,
+   "hasta": 27782,
+   "presidencia": "Milei"
+  },
+  {
+   "anio": 2025,
+   "leyes": 17,
+   "desde": 27783,
+   "hasta": 27799,
+   "presidencia": "Milei"
+  },
+  {
+   "anio": 2026,
+   "leyes": 43,
+   "desde": 27800,
+   "hasta": 27842,
+   "presidencia": "Milei"
+  }
+ ],
+ "presidencias": [
+  {
+   "corto": "Alfonsín",
+   "nombre": "Dr. Raúl R. Alfonsín",
+   "inicio": "1983-12-10",
+   "fin": "1989-07-08",
+   "en_curso": false,
+   "anios_mandato": 5.58,
+   "leyes_subtotal": 645,
+   "vt": 37,
+   "vp": 12,
+   "anios_sin_dato_vetos": [
+    "1984"
+   ]
+  },
+  {
+   "corto": "Menem",
+   "nombre": "Dr. Carlos S. Menem",
+   "inicio": "1989-07-08",
+   "fin": "1999-12-10",
+   "en_curso": false,
+   "anios_mandato": 10.42,
+   "leyes_subtotal": 1548,
+   "vt": 95,
+   "vp": 100,
+   "anios_sin_dato_vetos": []
+  },
+  {
+   "corto": "De la Rúa",
+   "nombre": "Dr. Fernando De La Rúa",
+   "inicio": "1999-12-10",
+   "fin": "2001-12-20",
+   "en_curso": false,
+   "anios_mandato": 2.03,
+   "leyes_subtotal": 323,
+   "vt": 26,
+   "vp": 20,
+   "anios_sin_dato_vetos": []
+  },
+  {
+   "corto": "Rodríguez Saá",
+   "nombre": "Dr. Adolfo R. Saá",
+   "inicio": "2001-12-23",
+   "fin": "2001-12-30",
+   "en_curso": false,
+   "anios_mandato": 0.02,
+   "leyes_subtotal": 2,
+   "vt": 2,
+   "vp": 0,
+   "anios_sin_dato_vetos": []
+  },
+  {
+   "corto": "Duhalde",
+   "nombre": "Dr. Eduardo A. Duhalde",
+   "inicio": "2002-01-02",
+   "fin": "2003-05-25",
+   "en_curso": false,
+   "anios_mandato": 1.39,
+   "leyes_subtotal": 181,
+   "vt": 13,
+   "vp": 24,
+   "anios_sin_dato_vetos": []
+  },
+  {
+   "corto": "N. Kirchner",
+   "nombre": "Dr. Néstor C. Kirchner",
+   "inicio": "2003-05-25",
+   "fin": "2007-12-10",
+   "en_curso": false,
+   "anios_mandato": 4.54,
+   "leyes_subtotal": 600,
+   "vt": 13,
+   "vp": 26,
+   "anios_sin_dato_vetos": []
+  },
+  {
+   "corto": "C. F. de Kirchner",
+   "nombre": "Dra. Cristina F. de Kirchner",
+   "inicio": "2007-12-10",
+   "fin": "2015-12-10",
+   "en_curso": false,
+   "anios_mandato": 8.0,
+   "leyes_subtotal": 909,
+   "vt": 3,
+   "vp": 18,
+   "anios_sin_dato_vetos": [
+    "2013",
+    "2014"
+   ]
+  },
+  {
+   "corto": "Macri",
+   "nombre": "Ing. Mauricio Macri",
+   "inicio": "2015-12-10",
+   "fin": "2019-12-10",
+   "en_curso": false,
+   "anios_mandato": 4.0,
+   "leyes_subtotal": 292,
+   "vt": 5,
+   "vp": 3,
+   "anios_sin_dato_vetos": []
+  },
+  {
+   "corto": "A. Fernández",
+   "nombre": "Dr. Alberto Fernández",
+   "inicio": "2019-12-10",
+   "fin": "2023-12-10",
+   "en_curso": false,
+   "anios_mandato": 4.0,
+   "leyes_subtotal": 199,
+   "vt": 0,
+   "vp": 13,
+   "anios_sin_dato_vetos": []
+  },
+  {
+   "corto": "Milei",
+   "nombre": "Dr. Javier G. Milei",
+   "inicio": "2023-12-10",
+   "fin": null,
+   "en_curso": true,
+   "anios_mandato": 2.98,
+   "leyes_subtotal": 104,
+   "vt": 9,
+   "vp": 0,
+   "anios_sin_dato_vetos": [
+    "2026"
+   ]
+  }
+ ],
+ "insistencias": [
+  {
+   "anio": 2025,
+   "leyes": 3,
+   "nota": "Hoja1: 3 leyes insistidas por el Congreso"
+  }
+ ],
+ "avisos": [],
+ "diferencias_hoja1_hoja6": [
+  {
+   "anio": 1990,
+   "hoja1": 133,
+   "hoja6": 132
+  },
+  {
+   "anio": 1991,
+   "hoja1": 167,
+   "hoja6": 168
+  },
+  {
+   "anio": 1996,
+   "hoja1": 152,
+   "hoja6": 143
+  },
+  {
+   "anio": 1997,
+   "hoja1": 161,
+   "hoja6": 170
+  }
+ ],
+ "diferencias_vetos": [
+  {
+   "presidencia": "Alfonsín",
+   "vt": 37,
+   "vp": 12,
+   "vt_anual": 33,
+   "vp_anual": 3
+  },
+  {
+   "presidencia": "Menem",
+   "vt": 95,
+   "vp": 100,
+   "vt_anual": 82,
+   "vp_anual": 2
+  },
+  {
+   "presidencia": "De la Rúa",
+   "vt": 26,
+   "vp": 20,
+   "vt_anual": 22,
+   "vp_anual": 0
+  },
+  {
+   "presidencia": "Duhalde",
+   "vt": 13,
+   "vp": 24,
+   "vt_anual": 13,
+   "vp_anual": 1
+  },
+  {
+   "presidencia": "N. Kirchner",
+   "vt": 13,
+   "vp": 26,
+   "vt_anual": 14,
+   "vp_anual": 0
+  },
+  {
+   "presidencia": "C. F. de Kirchner",
+   "vt": 3,
+   "vp": 18,
+   "vt_anual": 4,
+   "vp_anual": 11
+  },
+  {
+   "presidencia": "A. Fernández",
+   "vt": 0,
+   "vp": 13,
+   "vt_anual": 0,
+   "vp_anual": 0
+  },
+  {
+   "presidencia": "Milei",
+   "vt": 9,
+   "vp": 0,
+   "vt_anual": 7,
+   "vp_anual": 0
+  }
+ ]
+}
