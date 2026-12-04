@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datos legislativos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light dark; --bg: #fbfbfa; --fg: #1a1a1a; --mut: #666; --line: #dcdcd6; --card: #fff; --acc: #ffd84a; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #151515; --fg: #f1f1ee; --mut: #a0a09a; --line: #333; --card: #1d1d1d; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 Manrope, system-ui, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 40px 16px 64px; }
+  h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.1; margin: 0 0 8px; font-weight: 800; }
+  .lede { color: var(--mut); margin: 0 0 32px; }
+  h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); margin: 32px 0 10px; border-top: 2px solid var(--fg); padding-top: 10px; }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  a.card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; color: inherit; text-decoration: none; }
+  a.card:hover, a.card:focus-visible { border-color: var(--fg); box-shadow: inset 4px 0 0 var(--acc); }
+  .card b { display: block; font-weight: 800; }
+  .card span { color: var(--mut); font-size: 14px; }
+  .vacio { color: var(--mut); font-size: 14px; }
+  footer { margin-top: 40px; color: var(--mut); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Datos legislativos</h1>
+  <p class="lede">Visualizaciones de la actividad del Congreso y de la Cámara de Senadores, generadas a partir de las fuentes de la carpeta «Datos legislativos».</p>
+
+  <h2>Congreso</h2>
+  <div class="grid">
+    <a class="card" href="Congreso/leyes-visualizaciones/"><b>Leyes sancionadas</b><span>1983-2026, por año y presidencia; vetos</span></a>
+    <a class="card" href="Congreso/trazabilidad-visualizaciones/"><b>Trazabilidad de publicación</b><span>Una ley por fila desde la 23.040</span></a>
+  </div>
+
+  <h2>HSN · Senado</h2>
+  <div class="grid">
+    <a class="card" href="HSN/od-visualizaciones/"><b>Órdenes del Día 2020-2026</b><span>Estado, origen y resultado de cada OD</span></a>
+    <a class="card" href="HSN/sesiones-visualizaciones/"><b>Sesiones</b><span>Desde el 10/12/2019, por tipo y modalidad</span></a>
+    <a class="card" href="HSN/od-publicadas-visualizaciones/"><b>OD publicadas 2026</b><span>Del dictamen a la sesión, comisiones y autores</span></a>
+  </div>
+
+  <h2>HCDN · Diputados</h2>
+  <p class="vacio">Sin visualizaciones por ahora.</p>
+
+  <footer>Las páginas se regeneran cuando se actualizan los archivos de origen.</footer>
+</main>
+</body>
+</html>
