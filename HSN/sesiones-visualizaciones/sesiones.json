@@ -1,7 +1,7 @@
 {
  "meta": {
   "fuente": "Q de SESIONES HSN 10-12-2019 en adelante / SESIONES TOTALES",
-  "sesiones": 123
+  "sesiones": 124
  },
  "sesiones": [
   {
@@ -1356,6 +1356,17 @@
    "cierre": "",
    "periodo": "2026",
    "nota": ""
+  },
+  {
+   "n": 124,
+   "fecha": "2026-12-17",
+   "tipo": "Ordinaria",
+   "modalidad": "Presencial",
+   "presidencia": "Bartolomé Abdala",
+   "apertura": "Bartolomé Abdala",
+   "cierre": "",
+   "periodo": "2026",
+   "nota": ""
   }
  ],
  "totales_por_periodo": {
@@ -1409,7 +1420,7 @@
    "Extraordinaria": 4,
    "Preparatoria": 1,
    "Asamblea": 1,
-   "Ordinaria": 12
+   "Ordinaria": 13
   }
  },
  "avisos": [
