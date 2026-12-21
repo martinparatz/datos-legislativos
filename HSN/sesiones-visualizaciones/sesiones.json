@@ -1360,7 +1360,7 @@
   {
    "n": 124,
    "fecha": "2026-12-17",
-   "tipo": "Ordinaria",
+   "tipo": "Extraordinaria",
    "modalidad": "Presencial",
    "presidencia": "Bartolomé Abdala",
    "apertura": "Bartolomé Abdala",
@@ -1417,10 +1417,10 @@
    "Extraordinaria": 1
   },
   "2026": {
-   "Extraordinaria": 4,
+   "Extraordinaria": 5,
    "Preparatoria": 1,
    "Asamblea": 1,
-   "Ordinaria": 13
+   "Ordinaria": 12
   }
  },
  "avisos": [

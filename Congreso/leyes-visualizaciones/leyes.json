@@ -1,10 +1,10 @@
 {
  "meta": {
   "fuente": "Cantidad de Leyes Sancionadas - 1983-2026.xlsx",
-  "corte": "2026-12-17",
-  "total_leyes": 4805,
+  "corte": "2026-12-21",
+  "total_leyes": 4806,
   "primera": 23040,
-  "ultima": 27844
+  "ultima": 27845
  },
  "anual": [
   {
@@ -352,9 +352,9 @@
   },
   {
    "anio": 2026,
-   "leyes": 45,
+   "leyes": 46,
    "desde": 27800,
-   "hasta": 27844,
+   "hasta": 27845,
    "presidencia": "Milei"
   }
  ],
@@ -478,8 +478,8 @@
    "inicio": "2023-12-10",
    "fin": null,
    "en_curso": true,
-   "anios_mandato": 3.02,
-   "leyes_subtotal": 106,
+   "anios_mandato": 3.03,
+   "leyes_subtotal": 107,
    "vt": 9,
    "vp": 0,
    "anios_sin_dato_vetos": [
