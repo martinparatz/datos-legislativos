@@ -61,7 +61,15 @@ for r in it:
         avisos.append(f'Fila sin número de ley: {limpio(x.get("extracto"))[:60]}'); continue
     so, sr, s3 = limpio(x['sancion_origen']), limpio(x['sancion_revisora']), limpio(x['sancion_tercera_instancia'])
     obs = limpio(x['observaciones'])
-    anio = int(float(x['ano_sancion']))
+    if x['ano_sancion'] in (None, ''):
+        # año de sanción sin cargar: se toma el año de la última fecha del texto de sanción
+        ys = [int(y) for t in (so, sr, s3) for _, _, y in FECHA.findall(t) if len(y) == 4]
+        if not ys:
+            avisos.append(f'Ley {num}: sin año de sanción ni fechas; omitida'); continue
+        anio = max(ys)
+        avisos.append(f'Ley {num}: sin año de sanción en la planilla; se usó {anio} (última fecha de sanción)')
+    else:
+        anio = int(float(x['ano_sancion']))
     fs, malas = [], []
     for t in (so, sr, s3):
         a, b = fechas(t, anio); fs += a; malas += b
@@ -73,7 +81,7 @@ for r in it:
     veto = 'Total' if 'VETO TOTAL' in obs.upper() else 'Parcial' if 'VETO PARCIAL' in obs.upper() else ''
     controlado = all(limpio(x[c]) for c in ('CONTROL DE TEXTOS', 'CONTROL DE DATOS', 'REVISIÓN'))
     leyes.append([
-        int(num), int(float(x['ano_sancion'])), (x['camara_origen'] or '').strip().title(), tipo_autor(autoria),
+        int(num), anio, (x['camara_origen'] or '').strip().title(), tipo_autor(autoria),
         autoria.title() if autoria else '', (bloque or '').strip().title(), limpio(x['extracto']),
         via(so), via(sr), 1 if s3 else 0, dias, veto, 1 if controlado else 0, so, sr, s3, obs,
     ])
