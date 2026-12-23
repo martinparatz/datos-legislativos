@@ -24,6 +24,10 @@ Configuración única:
 
 Para probarlo en tu computadora: `pip install -r scripts/requirements.txt`, definir la variable `GOOGLE_SERVICE_ACCOUNT_JSON` y ejecutar `python scripts/actualizar.py`.
 
+## Aviso de datos actualizados
+
+`scripts/registrar_actualizacion.py` compara cada JSON con la corrida anterior y guarda en `actualizaciones.json` la fecha de lo que cambió (lo llama `actualizar.py`; si actualizás a mano, correlo después de regenerar los JSON y subí `actualizaciones.json`). `aviso-actualizacion.js` lee ese archivo y muestra arriba de cada página una franja con la fecha; lo cambiado en los últimos 7 días se marca como «Actualizado» en el índice. Para sumarlo a una página nueva: `<script src="../../aviso-actualizacion.js" data-doc="clave" defer></script>` y agregar la clave en `DOCS` del script.
+
 ## Privacidad
 
 El archivo de trazabilidad tiene columnas con nombres del personal que hizo los controles. El script no los vuelca al JSON; no los agregues a ninguna salida.

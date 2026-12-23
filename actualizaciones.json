@@ -1,0 +1,31 @@
+{
+ "ultima": "2026-12-17T11:13-03:00",
+ "documentos": {
+  "leyes": {
+   "titulo": "Leyes sancionadas",
+   "sha256": "6b6343c3d5a19924146afd88b77d1c0bd96493d6856df23c657ba2ee33beaf8a",
+   "actualizado": "2026-12-17T11:13-03:00"
+  },
+  "trazabilidad": {
+   "titulo": "Trazabilidad de publicación",
+   "sha256": "689cd2b558213e2981d32af04000997ea23dbf1d3cf0bf32bebe104e2654597f",
+   "actualizado": "2026-12-17T11:13-03:00"
+  },
+  "od": {
+   "titulo": "Órdenes del Día 2020-2026",
+   "sha256": "c13b6bc1d3a5a39b7225fd116f1d1700aca58fca7c9b5176e9a39904ba3ab415",
+   "actualizado": "2026-12-17T11:13-03:00"
+  },
+  "sesiones": {
+   "titulo": "Sesiones",
+   "sha256": "fdb52b633aa681f8558e6fd8862425cce1e96759457a9bd52e6f4eef03944ae0",
+   "actualizado": "2026-12-17T11:13-03:00"
+  },
+  "od_publicadas": {
+   "titulo": "OD publicadas 2026",
+   "sha256": "6e86cfeabbb339b6c35614de6d523ed8396cba47b3a0c9eaf640a488aafc4f02",
+   "actualizado": "2026-12-17T11:13-03:00"
+  }
+ },
+ "historial": []
+}

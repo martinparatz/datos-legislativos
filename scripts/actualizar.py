@@ -54,4 +54,8 @@ for t in trabajos:
     if r.returncode:
         fallos += 1
         print(r.stderr[-1500:])
+if not fallos:
+    r = subprocess.run([sys.executable, '-I', str(RAIZ / 'scripts' / 'registrar_actualizacion.py')], capture_output=True, text=True)
+    print(r.stdout.strip() or r.stderr[-500:])
+    fallos += r.returncode != 0
 sys.exit(1 if fallos else 0)
